@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Hamza — Software Engineer / AI & Robotics Instructor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F4EF;
+    --paper-2:#EAECE4;
+    --ink:#141A20;
+    --ink-soft:#3A4249;
+    --muted:#6B7480;
+    --blue:#1E4FA0;
+    --blue-deep:#0C2A57;
+    --copper:#B85E23;
+    --line: rgba(20,26,32,0.14);
+    --line-soft: rgba(20,26,32,0.08);
+    --card:#FFFFFE;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:inherit; }
+  ::selection{ background:var(--blue); color:#fff; }
+
+  :focus-visible{
+    outline:2px solid var(--copper);
+    outline-offset:3px;
+  }
+
+  /* ---------- background grid ---------- */
+  .blueprint-bg{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity:0.55;
+  }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- nav ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,244,239,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .nav-mark{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.06em;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .nav-mark .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--copper);
+    box-shadow:0 0 0 3px rgba(184,94,35,0.15);
+  }
+  nav.links{
+    display:flex; gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.05em;
+  }
+  nav.links a{
+    text-decoration:none; color:var(--muted);
+    text-transform:uppercase;
+    padding-bottom:3px;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.links a:hover{ color:var(--ink); border-color:var(--copper); }
+  .nav-status{
+    display:flex; align-items:center; gap:7px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.05em;
+    color:var(--muted);
+  }
+  .pulse{
+    width:7px; height:7px; border-radius:50%;
+    background:#2E8B57;
+    box-shadow:0 0 0 0 rgba(46,139,87,0.5);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(46,139,87,0.45); }
+    70%{ box-shadow:0 0 0 7px rgba(46,139,87,0); }
+    100%{ box-shadow:0 0 0 0 rgba(46,139,87,0); }
+  }
+  .nav-links-mobile{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:96px 0 64px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.14em;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--blue);
+    display:inline-block;
+  }
+  h1.hero-title{
+    font-size:clamp(2.6rem, 6.4vw, 4.6rem);
+    line-height:1.02;
+    margin:0 0 22px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  h1.hero-title .accent{ color:var(--blue); }
+  .hero-sub{
+    max-width:620px;
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    margin:0 0 40px;
+  }
+  .hero-actions{
+    display:flex; gap:14px; flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.04em;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{
+    background:var(--ink); color:var(--paper);
+  }
+  .btn-primary:hover{ background:var(--blue); transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-1px); }
+
+  /* spec sheet block */
+  .spec-sheet{
+    border:1px solid var(--line);
+    background:var(--card);
+    box-shadow: 3px 3px 0 var(--line);
+  }
+  .spec-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 18px;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.08em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .spec-cell{
+    padding:16px 18px;
+    border-right:1px solid var(--line-soft);
+    border-top:1px solid var(--line-soft);
+  }
+  .spec-cell:nth-child(4n){ border-right:none; }
+  .spec-cell .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:0.08em;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .spec-cell .v{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--line); }
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:44px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--copper);
+    letter-spacing:0.05em;
+  }
+  .sec-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    font-weight:600;
+    margin:0;
+  }
+  .sec-title span{ color:var(--muted); font-weight:400; font-size:0.55em; margin-left:12px; }
+
+  /* ---------- overview / about ---------- */
+  .overview-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:start;
+  }
+  .overview-text p{ color:var(--ink-soft); margin:0 0 18px; font-size:1.02rem; }
+  .overview-text p:last-child{ margin-bottom:0; }
+  .node-diagram{
+    border:1px solid var(--line);
+    background:var(--card);
+    padding:26px;
+  }
+  .node-diagram .caption{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.06em;
+    color:var(--muted); text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  /* ---------- build log (experience) ---------- */
+  .log{
+    position:relative;
+    padding-left:32px;
+    border-left:1px solid var(--line);
+  }
+  .log-entry{ position:relative; padding-bottom:48px; }
+  .log-entry:last-child{ padding-bottom:0; }
+  .log-entry::before{
+    content:"";
+    position:absolute; left:-37px; top:4px;
+    width:10px; height:10px;
+    background:var(--paper);
+    border:2px solid var(--blue);
+    border-radius:50%;
+  }
+  .log-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.05em;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .log-role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.25rem; font-weight:600;
+    margin:0 0 4px;
+  }
+  .log-org{
+    color:var(--muted); font-size:0.94rem; margin-bottom:12px;
+  }
+  .log-desc{ color:var(--ink-soft); max-width:640px; margin:0 0 12px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.03em;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+    background:var(--card);
+  }
+
+  /* ---------- fleet (supervised projects) ---------- */
+  .fleet-intro{ max-width:720px; color:var(--ink-soft); margin-bottom:40px; }
+  .fleet-intro strong{ color:var(--ink); }
+  .fleet-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .fleet-card{
+    background:var(--card);
+    padding:22px 20px;
+    transition:background .15s ease;
+  }
+  .fleet-card:hover{ background:#FBF9F4; }
+  .fleet-class{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.08em;
+    color:var(--copper); text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .fleet-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:1.05rem;
+    margin:0 0 8px;
+  }
+  .fleet-desc{ font-size:0.9rem; color:var(--muted); margin:0; }
+
+  /* ---------- modules (personal projects) ---------- */
+  .modules-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:22px;
+  }
+  .module-card{
+    border:1px solid var(--line);
+    background:var(--card);
+    padding:26px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .module-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .module-name{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.15rem; margin:0; }
+  .module-index{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); }
+  .module-desc{ color:var(--ink-soft); font-size:0.95rem; margin:0; flex-grow:1; }
+
+  /* ---------- calibration (skills) ---------- */
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cal-panel{ background:var(--card); padding:24px; }
+  .cal-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.07em;
+    color:var(--blue); text-transform:uppercase;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .cal-label::before{
+    content:""; width:6px; height:6px; background:var(--blue); display:inline-block;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{
+    font-size:0.83rem;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+    background:var(--paper);
+  }
+
+  /* ---------- credentials strip ---------- */
+  .cred-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cred-card{ background:var(--card); padding:20px; }
+  .cred-degree{ font-weight:600; font-size:0.95rem; margin:0 0 4px; }
+  .cred-org{ font-size:0.82rem; color:var(--muted); margin:0 0 10px; }
+  .cred-score{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.1rem; color:var(--blue); font-weight:600;
+  }
+  .cred-years{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-top:4px;}
+
+  /* ---------- contact / footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:96px 0 48px;
+  }
+  .contact-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    font-weight:600;
+    margin:0 0 20px;
+    max-width:680px;
+  }
+  .contact-title .accent{ color:var(--blue); }
+  .contact-sub{ color:var(--ink-soft); max-width:520px; margin-bottom:40px; }
+  .contact-links{
+    display:flex; gap:16px; flex-wrap:wrap; margin-bottom:72px;
+  }
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--muted);
+    padding-top:24px; border-top:1px solid var(--line-soft);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .no-js .reveal, .no-observer .reveal{ opacity:1; transform:none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .wrap, .nav-inner{ padding-left:20px; padding-right:20px; }
+    .spec-grid{ grid-template-columns:repeat(2, 1fr); }
+    .spec-cell:nth-child(4n){ border-right:1px solid var(--line-soft); }
+    .spec-cell:nth-child(2n){ border-right:none; }
+    .overview-grid{ grid-template-columns:1fr; gap:36px; }
+    .fleet-grid{ grid-template-columns:repeat(2, 1fr); }
+    .modules-grid{ grid-template-columns:1fr; }
+    .cal-grid{ grid-template-columns:1fr; }
+    .cred-grid{ grid-template-columns:repeat(2, 1fr); }
+    nav.links{ display:none; }
+  }
+  @media (max-width: 560px){
+    .fleet-grid{ grid-template-columns:1fr; }
+    .cred-grid{ grid-template-columns:1fr; }
+    .spec-grid{ grid-template-columns:1fr; }
+    .spec-cell{ border-right:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blueprint-bg"></div>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark"><span class="dot"></span> ALI HAMZA — UNIT.SE-2001</a>
+    <nav class="links">
+      <a href="#overview">Overview</a>
+      <a href="#log">Log</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#modules">Modules</a>
+      <a href="#calibration">Calibration</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-status"><span class="pulse"></span> OPEN TO WORK</div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:96px;">
+    <div class="wrap">
+      <p class="hero-eyebrow">Software Engineer &amp; Physical AI Instructor</p>
+      <h1 class="hero-title">I build the software<br> &amp; teach the robots<br class="hide-sm"><span class="accent">that build the future.</span></h1>
+      <p class="hero-sub">Development Head at Mustajab Solutions and instructor at FAST-NUCES — leading development, DevOps and AI engineering on one side, and designing the Data Structures, Computer Networks, Programming for AI and Physical AI curriculum on the other, supervising 30+ student robotics builds a semester.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#fleet">See what my students build →</a>
+        <a class="btn btn-ghost" href="mailto:alihamza20f1112@gmail.com">Get in touch</a>
+      </div>
+
+      <div class="spec-sheet">
+        <div class="spec-head">
+          <span>SHEET NO. 001 — CANDIDATE SPECIFICATION</span>
+          <span>REV. 2026.07</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-cell"><div class="k">Base</div><div class="v">Islamabad, PK</div></div>
+          <div class="spec-cell"><div class="k">Focus</div><div class="v">Dev Leadership + AI/Robotics Ed.</div></div>
+          <div class="spec-cell"><div class="k">MS CGPA</div><div class="v">3.83 / 4.00</div></div>
+          <div class="spec-cell"><div class="k">Status</div><div class="v">Available</div></div>
+          <div class="spec-cell"><div class="k">Core Stack</div><div class="v">Node · React · PostgreSQL</div></div>
+          <div class="spec-cell"><div class="k">Also Fluent</div><div class="v">Python · R · Java</div></div>
+          <div class="spec-cell"><div class="k">Cloud</div><div class="v">AWS · DigitalOcean</div></div>
+          <div class="spec-cell"><div class="k">Teaching Since</div><div class="v">Aug 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">§ 01</span>
+        <h2 class="sec-title">Overview</h2>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-text reveal">
+          <p>I'm a Software Engineering graduate from FAST-NUCES, currently completing an MS in Software Engineering (CGPA 3.83/4.00). I've spent my career split evenly between two things: shipping production software, and teaching other people to do the same.</p>
+          <p>On the engineering side, I'm Development Head at Mustajab Solutions, where I lead development, DevOps, and AI engineering across the company's projects — overseeing the engineering team and cloud infrastructure on AWS and DigitalOcean, and making sure every system ships with the reliability the business depends on.</p>
+          <p>On the teaching side, I'm an instructor in the AI &amp; Data Science Department at FAST-NUCES, where I design lab material for Data Structures, Computer Networks, Programming for AI, Artificial Intelligence, and Physical AI — and personally evaluate the robotics and AI capstones that come out of it. It's given me an unusually hands-on view of where AI theory actually meets hardware.</p>
+        </div>
+        <div class="node-diagram reveal">
+          <div class="caption">Working areas — overlap by design</div>
+          <svg viewBox="0 0 320 260" width="100%" height="auto" role="img" aria-label="Diagram showing three overlapping working areas: Software Engineering, Data and AI, and Robotics Education">
+            <circle cx="120" cy="100" r="78" fill="rgba(30,79,160,0.10)" stroke="#1E4FA0" stroke-width="1.2"/>
+            <circle cx="200" cy="100" r="78" fill="rgba(184,94,35,0.10)" stroke="#B85E23" stroke-width="1.2"/>
+            <circle cx="160" cy="168" r="78" fill="rgba(20,26,32,0.06)" stroke="#3A4249" stroke-width="1.2"/>
+            <text x="66" y="60" font-family="IBM Plex Mono" font-size="9.5" fill="#1E4FA0">SOFTWARE</text>
+            <text x="66" y="72" font-family="IBM Plex Mono" font-size="9.5" fill="#1E4FA0">ENGINEERING</text>
+            <text x="214" y="60" font-family="IBM Plex Mono" font-size="9.5" fill="#B85E23">DATA</text>
+            <text x="214" y="72" font-family="IBM Plex Mono" font-size="9.5" fill="#B85E23">&amp; AI</text>
+            <text x="126" y="228" font-family="IBM Plex Mono" font-size="9.5" fill="#3A4249">ROBOTICS ED.</text>
+            <text x="146" y="139" font-family="IBM Plex Mono" font-size="9" fill="#141A20">PHYSICAL</text>
+            <text x="152" y="150" font-family="IBM Plex Mono" font-size="9" fill="#141A20">AI</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD LOG -->
+  <section id="log">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">§ 02</span>
+        <h2 class="sec-title">Build Log <span>— experience</span></h2>
+      </div>
+      <div class="log reveal">
+
+        <div class="log-entry">
+          <div class="log-date">Aug 2024 — Present</div>
+          <h3 class="log-role">Instructor, AI &amp; Data Science Department</h3>
+          <div class="log-org">National University of Computer &amp; Emerging Sciences (FAST-NUCES) — Islamabad</div>
+          <p class="log-desc">Design lessons and lab material, assess student progress, and run the Physical AI course end to end — including live evaluation of 30+ student robotics/AI capstones per semester.</p>
+          <div class="tag-row">
+            <span class="tag">Data Structures</span>
+            <span class="tag">Computer Networks</span>
+            <span class="tag">Programming for AI</span>
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">Physical AI</span>
+          </div>
+        </div>
+
+        <div class="log-entry">
+          <div class="log-date">Current</div>
+          <h3 class="log-role">Development Head</h3>
+          <div class="log-org">Mustajab Solutions</div>
+          <p class="log-desc">Lead development, DevOps, and AI engineering across all company projects. Oversee the engineering team, manage cloud infrastructure and deployment pipelines, and ensure every system is delivered with the reliability and performance modern businesses depend on.</p>
+          <div class="tag-row">
+            <span class="tag">AWS</span>
+            <span class="tag">DigitalOcean</span>
+            <span class="tag">DevOps</span>
+            <span class="tag">Team Leadership</span>
+            <span class="tag">AI Engineering</span>
+          </div>
+        </div>
+
+        <div class="log-entry">
+          <div class="log-date">2020 — 2024</div>
+          <h3 class="log-role">Teaching Assistant (5×)</h3>
+          <div class="log-org">FAST-NUCES — Chiniot-Faisalabad Campus</div>
+          <p class="log-desc">Assisted faculty across five course offerings with lab delivery, grading, and student support.</p>
+        </div>
+
+        <div class="log-entry">
+          <div class="log-date">2022 — 2023</div>
+          <h3 class="log-role">Management Team, Daira '22 &amp; '23</h3>
+          <div class="log-org">FAST-NUCES — Chiniot-Faisalabad Campus</div>
+          <p class="log-desc">Coordinated logistics and execution for the university's flagship annual event.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET (supervised student projects) -->
+  <section id="fleet">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">§ 03</span>
+        <h2 class="sec-title">The Fleet <span>— student units supervised</span></h2>
+      </div>
+      <p class="fleet-intro reveal">As instructor for Physical AI, I supervise and evaluate the semester's robotics and AI capstones — <strong>30+ builds in Spring 2026 alone</strong>, scored across complexity, integration, and originality. A few standouts:</p>
+
+      <div class="fleet-grid reveal">
+        <div class="fleet-card">
+          <div class="fleet-class">Autonomous Ground</div>
+          <h3 class="fleet-name">AEGIS</h3>
+          <p class="fleet-desc">Autonomous Emergency Ground Intelligence System.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Recon / Overwatch</div>
+          <h3 class="fleet-name">SPARROW</h3>
+          <p class="fleet-desc">Autonomous real-time reconnaissance &amp; overwatch platform.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Autonomous Ground</div>
+          <h3 class="fleet-name">MARS Rover 2.0</h3>
+          <p class="fleet-desc">Autonomous planetary rover platform.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Locomotion / RL</div>
+          <h3 class="fleet-name">CRAWL</h3>
+          <p class="fleet-desc">Continuous reinforcement learning for autonomous walking locomotion.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Aerial</div>
+          <h3 class="fleet-name">Aerial Deployment Quadcopter</h3>
+          <p class="fleet-desc">Autonomous drone deployment system.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Assistive</div>
+          <h3 class="fleet-name">AWARE</h3>
+          <p class="fleet-desc">Autonomous wheelchair with AI and remote execution.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Assistive</div>
+          <h3 class="fleet-name">EchoSight</h3>
+          <p class="fleet-desc">AI navigation aid for the visually impaired.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Multi-Robot / Swarm</div>
+          <h3 class="fleet-name">SyncSwarm</h3>
+          <p class="fleet-desc">Music-adaptive multi-robot performance system.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-class">Companion</div>
+          <h3 class="fleet-name">AiMi</h3>
+          <p class="fleet-desc">The Purrfect Companion — AI-powered robotic companion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES (personal projects) -->
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">§ 04</span>
+        <h2 class="sec-title">Modules <span>— personal &amp; academic builds</span></h2>
+      </div>
+      <div class="modules-grid reveal">
+
+        <div class="module-card">
+          <div class="module-top">
+            <h3 class="module-name">FAST-SocietEase</h3>
+            <span class="module-index">FYP</span>
+          </div>
+          <p class="module-desc">Backend developer on a PERN-stack platform connecting every FAST society and student — handling inductions and event announcements campus-wide.</p>
+          <div class="tag-row">
+            <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-top">
+            <h3 class="module-name">Retail EDA — Imtiaz Mall</h3>
+            <span class="module-index">Data Analysis</span>
+          </div>
+          <p class="module-desc">Gathered and explored electronics-department sales data, then compared K-Means, DBSCAN and K-Means++ clustering to surface customer patterns.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Clustering</span></div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-top">
+            <h3 class="module-name">E-Voting System</h3>
+            <span class="module-index">Mobile</span>
+          </div>
+          <p class="module-desc">Secure mobile voting platform with OTP-based verification, built for smartphone-based elections.</p>
+          <div class="tag-row"><span class="tag">Java</span><span class="tag">Firebase</span><span class="tag">Android Studio</span></div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-top">
+            <h3 class="module-name">Arabic Translator</h3>
+            <span class="module-index">Full Stack</span>
+          </div>
+          <p class="module-desc">Full-stack translator built on a clean three-layer architecture, with a JUnit-tested backend.</p>
+          <div class="tag-row"><span class="tag">Java</span><span class="tag">XAMPP</span><span class="tag">JUnit</span></div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-top">
+            <h3 class="module-name">Pakistan Traffic Accident Analysis</h3>
+            <span class="module-index">Statistics</span>
+          </div>
+          <p class="module-desc">Statistical analysis of nationwide traffic-accident data to surface road-safety and accident-occurrence patterns.</p>
+          <div class="tag-row"><span class="tag">R</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CALIBRATION (skills) -->
+  <section id="calibration">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">§ 05</span>
+        <h2 class="sec-title">Calibration <span>— toolset</span></h2>
+      </div>
+
+      <div class="cal-grid reveal">
+        <div class="cal-panel">
+          <div class="cal-label">Web &amp; Mobile</div>
+          <div class="chip-row">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">React</span>
+            <span class="chip">React Native</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="cal-panel">
+          <div class="cal-label">Data, AI &amp; Robotics</div>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">R</span><span class="chip">ROS 2</span>
+            <span class="chip">Jupyter</span>
+          </div>
+        </div>
+        <div class="cal-panel">
+          <div class="cal-label">Databases</div>
+          <div class="chip-row">
+            <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span>
+            <span class="chip">Firebase</span><span class="chip">Oracle</span>
+          </div>
+        </div>
+        <div class="cal-panel">
+          <div class="cal-label">Cloud &amp; Infra</div>
+          <div class="chip-row">
+            <span class="chip">AWS</span><span class="chip">DigitalOcean</span><span class="chip">Docker</span>
+            <span class="chip">Git</span><span class="chip">Linux</span><span class="chip">CI/CD</span>
+          </div>
+        </div>
+        <div class="cal-panel">
+          <div class="cal-label">Testing</div>
+          <div class="chip-row">
+            <span class="chip">JUnit</span><span class="chip">JMeter</span><span class="chip">Web Cruiser</span>
+          </div>
+        </div>
+        <div class="cal-panel">
+          <div class="cal-label">Delivery &amp; PM</div>
+          <div class="chip-row">
+            <span class="chip">Jira</span><span class="chip">MS Project</span><span class="chip">Notion</span>
+            <span class="chip">Agile</span><span class="chip">Team Leadership</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cred-grid reveal" style="margin-top:1px;">
+        <div class="cred-card">
+          <p class="cred-degree">MS Software Engineering</p>
+          <p class="cred-org">FAST-NUCES</p>
+          <div class="cred-score">3.83 CGPA</div>
+          <div class="cred-years">2025 — Current</div>
+        </div>
+        <div class="cred-card">
+          <p class="cred-degree">BS Software Engineering</p>
+          <p class="cred-org">FAST-NUCES, Faisalabad</p>
+          <div class="cred-score">3.27 CGPA</div>
+          <div class="cred-years">2020 — 2024</div>
+        </div>
+        <div class="cred-card">
+          <p class="cred-degree">F.Sc. Pre-Engineering</p>
+          <p class="cred-org">Punjab Group of Colleges, Gujrat</p>
+          <div class="cred-years">2018 — 2020</div>
+        </div>
+        <div class="cred-card">
+          <p class="cred-degree">Matriculation</p>
+          <p class="cred-org">BISE Gujranwala</p>
+          <div class="cred-years">2016 — 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="contact-title reveal">Building software, or training the robots that will need it — <span class="accent">happy to talk about either.</span></h2>
+    <p class="contact-sub reveal">Open to full-stack, AI-tooling, and platform/infra roles. Based in Islamabad, comfortable working remote and across time zones.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:alihamza20f1112@gmail.com">alihamza20f1112@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/alihamza1112" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ali-hamza-24603323b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="tel:+923477612316">(+92) 347-7612316</a>
+    </div>
+    <div class="foot-bottom">
+      <span>ALI HAMZA — SHEET 001, REV 2026.07</span>
+      <span>Islamabad, Pakistan</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal, with safety fallbacks so content is never stuck hidden
+  const items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  } else {
+    document.documentElement.classList.add('no-observer');
+  }
+  // hard fallback: if anything is still hidden after 2.5s (e.g. blocked JS timing), reveal it
+  setTimeout(() => { items.forEach(i => i.classList.add('in')); }, 2500);
+</script>
+
+</body>
+</html>
